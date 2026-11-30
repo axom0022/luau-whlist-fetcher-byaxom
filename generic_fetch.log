@@ -1,0 +1,5 @@
+2026-11-30 00:17:17 [INFO ] generic config: method=GET, max_hops=3, retries=2, timeout=60s, min_bytes=500000, max_bytes=0, extract_regex=(auto)
+2026-11-30 00:17:17 [INFO ] --- hop 0/3: https://flowauth.net/assets/flowauth/sha256/3998d5094cfff8a675b09e777da1bd8fd39941f045650dad5fd35dbeef65b693/v4_bootstrapper_marbeg.lua ---
+2026-11-30 00:17:17 [INFO ] GET https://flowauth.net/assets/flowauth/sha256/3998d5094cfff8a675b09e777da1bd8fd39941f045650dad5fd35dbeef65b693/v4_bootstrapper_marbeg.lua -> status=200, 639516b, 855ms, content-type=text/plain, location=-
+2026-11-30 00:17:17 [INFO ] hop 0: meets MIN_BYTES=500000 (639516b), accepting as final
+2026-11-30 00:17:17 [SUCCESS] saved 639516 bytes -> /home/user/generic_script.lua

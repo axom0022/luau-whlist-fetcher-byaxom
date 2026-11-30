@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/user/run_loader.py", line 263, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/run_loader.py", line 236, in main
+    lua.execute('''
+    ~~~~~~~~~~~^^^^
+        local f, err = loadstring(_SDK)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        end
+        ^^^
+    ''')
+    ^^^^
+  File "lupa/lua54.pyx", line 466, in lupa.lua54.LuaRuntime.execute
+  File "lupa/lua54.pyx", line 1897, in lupa.lua54.run_lua
+  File "lupa/lua54.pyx", line 1911, in lupa.lua54.call_lua
+  File "lupa/lua54.pyx", line 1938, in lupa.lua54.execute_lua_call
+  File "lupa/lua54.pyx", line 1819, in lupa.lua54.raise_lua_error
+lupa.lua54.LuaError: [string "<python>"]:4: SDK compile failed: nil
+stack traceback:
+	[string "<python>"]:4: in main chunk
+	[C]: in function 'error'
