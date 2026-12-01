@@ -469,18 +469,21 @@ def main():
             print(f'[!] Could not extract script ID from URL: {obscura_url}', flush=True)
             sys.exit(1)
         print(f'[*] Obscura fetch: script_id={script_id}', flush=True)
-        if obscura_key:
-            result = obscura_check_key(script_id, obscura_key)
-            if result:
-                code = result.get('code', 'UNKNOWN')
+        result = obscura_check_key(script_id, obscura_key)
+        if result:
+            code = result.get('code', 'UNKNOWN')
+            msg = result.get('message', '')
+            print(f'[obscura] keycheck result: code={code}, message={msg}', flush=True)
+            if code == 'SCRIPT_ID_INCORRECT':
+                print('[obscura] the script ID is incorrect or does not exist', flush=True)
+                sys.exit(1)
+            if obscura_key:
                 valid = result.get('valid', code == 'KEY_VALID')
-                print(f'[obscura] keycheck result: code={code}, valid={valid}', flush=True)
                 if not valid:
-                    msg = result.get('message', '')
                     print(f'[obscura] key invalid: {msg}', flush=True)
                     sys.exit(1)
-            else:
-                print('[obscura] keycheck failed, proceeding with fetch anyway', flush=True)
+        else:
+            print('[obscura] keycheck failed, proceeding with fetch anyway', flush=True)
         script = obscura_fetch_script(script_id)
         if script:
             with open(obscura_out_file, 'w') as f:
